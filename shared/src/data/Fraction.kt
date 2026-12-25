@@ -1,0 +1,53 @@
+package com.example.firstapp.data
+
+class Fraction(internal var numerator: Number, internal var denominator: Number = 1.toNumber()): Number() {
+    init {
+        if (denominator.isZero()) {
+            throw IllegalArgumentException("Denominator must be non-zero")
+        }
+
+        if (denominator.isNegative()) {
+            numerator = numerator.negate()
+            denominator = denominator.negate()
+        }
+
+        if (numerator.isZero())  {
+            denominator = 1.toNumber()
+        }
+    }
+
+    override fun toDouble(): Double {
+        return numerator.toDouble() / denominator.toDouble()
+    }
+
+    override fun plus(other: Number): Fraction {
+        return when (other) {
+            is Fraction -> when {
+                this.denominator == other.denominator -> Fraction(this.numerator + other.numerator, this.denominator)
+                else -> Fraction(
+                    this.numerator * other.denominator + other.numerator * this.denominator,
+                    this.denominator * other.denominator,
+                )
+            }
+            else -> Fraction(numerator + other * denominator, denominator)
+        }
+    }
+
+    override fun negate() = Fraction(-numerator, denominator)
+
+    override fun times(other: Number): Fraction {
+        return when (other) {
+            is Fraction -> Fraction(this.numerator * other.numerator, this.denominator * other.denominator)
+            else -> Fraction(numerator * other, denominator)
+        }
+    }
+
+    override fun inverse() = if (numerator != 1.toNumber()) Fraction(denominator, numerator) else denominator
+
+    override fun div(other: Number): Fraction {
+        return when (other) {
+            is Fraction -> Fraction(this.numerator * other.denominator, this.denominator * other.numerator)
+            else -> Fraction(numerator, denominator * other)
+        }
+    }
+}

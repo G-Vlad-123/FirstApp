@@ -1,16 +1,16 @@
-package com.example.firstapp
+package com.example.firstapp.data
 
 interface Input {
     fun evaluate(): Iterator<Number>
 
     fun sum(): Number {
-        var sum = Number.ZERO
+        var sum = 0.toNumber()
         this.evaluate().forEach { sum += it }
         return sum
     }
 
     fun product(): Number {
-        var product = Number.ONE
+        var product = 1.toNumber()
         this.evaluate().forEach { product *= it }
         return product
     }

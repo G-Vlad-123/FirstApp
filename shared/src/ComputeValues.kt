@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.firstapp.data.Op
 import kotlin.random.Random
 
 @Composable
@@ -25,6 +26,6 @@ fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Uni
         Box(Modifier.border(2.dp, Color.Black).padding(4.dp)) {
             Text("$a ${op.display} $b")
         }
-
+        Answer()
     }
 }
