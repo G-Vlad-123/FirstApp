@@ -25,7 +25,3 @@ class Integer(internal val value: Int): Number() {
 
     override fun inverse() = Fraction(1.toNumber(), this)
 }
-
-fun Int.toNumber(): Number {
-    return Integer(this)
-}
