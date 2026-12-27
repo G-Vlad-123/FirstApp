@@ -38,12 +38,12 @@ private sealed class State {
 
     protected open fun processLetter(letter: Char, addElement: (Element) -> Unit): State {
         finish(addElement)
-        TODO("default method for processing letters")
+        return ReadingVariable(letter.toString())
     }
 
     protected open fun processSymbol(symbol: Char, addElement: (Element) -> Unit): State {
         finish(addElement)
-        TODO("default method for processing symbols")
+        return ReadingSymbol(symbol)
     }
 
     protected open fun processDot(addElement: (Element) -> Unit): State {
@@ -105,11 +105,6 @@ private class ReadingInteger(val sign: Sign, var value: Int = 0): State() {
         value = value * 10 + digit.digitToInt()
         return this
     }
-    override fun processLetter(letter: Char, addElement: (Element) -> Unit): State {
-        finish(addElement)
-        addElement(OpElement(Op.MULTIPLY))
-        return TODO("ReadingInteger's method for processing letters")
-    }
     override fun processDot(addElement: (Element) -> Unit): State {
         return ReadingReal((value * sign.int).toDouble())
     }
@@ -127,17 +122,50 @@ private class ReadingReal(var value: Double = 0.0): State() {
         order *= 0.1
         return this
     }
-    override fun processLetter(letter: Char, addElement: (Element) -> Unit): State {
-        finish(addElement)
-        addElement(OpElement(Op.MULTIPLY))
-        return TODO("ReadingReal's method for processing letters")
-    }
     override fun processDot(addElement: (Element) -> Unit): State {
         throw ArithmeticException("Found multiple dots inside a single number")
     }
 
     override fun finish(addElement: (Element) -> Unit) {
         TODO("Numbers don't yet support arbitrary real values")
+    }
+}
+
+private class ReadingSymbol(val symbol: Char): State() {
+    override fun processDot(addElement: (Element) -> Unit) = if (symbol == '-') ReadingReal(-0.0)
+        else super.processDot(addElement)
+
+    override fun processDigit(digit: Char, addElement: (Element) -> Unit) = if (symbol == '-') ReadingInteger(ReadingInteger.Sign.NEGATIVE)
+        else super.processDigit(digit, addElement)
+
+    override fun finish(addElement: (Element) -> Unit) {
+        val op = when (symbol) {
+            '+' -> Op.ADD
+            '-' -> Op.SUBTRACT
+            '*' -> Op.MULTIPLY
+            '/' -> throw NotImplementedError("(ReadingSymbol as State).finish Op.DIVIDE") // TODO
+            '^' -> throw NotImplementedError("(ReadingSymbol as State).finish Op.EXPONENCIATE") // TODO
+            '!' -> throw NotImplementedError("(ReadingSymbol as State).finish Op.FACTORIALIZE") // TODO
+            '%' -> throw NotImplementedError("(ReadingSymbol as State).finish Op.PERCENT") // TODO
+            else -> throw ArithmeticException("Unknown Symbol $symbol")
+        }
+
+        addElement(OpElement(op))
+    }
+}
+
+private class ReadingVariable(var name: String = ""): State() {
+    override fun processDigit(digit: Char, addElement: (Element) -> Unit): State {
+        name += digit
+        return this
+    }
+    override fun processLetter(letter: Char, addElement: (Element) -> Unit): State {
+        name += letter
+        return this
+    }
+
+    override fun finish(addElement: (Element) -> Unit) {
+        TODO("Numbers don't yet support variables")
     }
 }
 
