@@ -19,6 +19,7 @@ class Integer(internal val value: Int): Number() {
             is Integer -> Integer(value * other.value)
             is Fraction -> Fraction(this * other.numerator, other.denominator)
             is Add -> other.times(this)
+            is Multiply -> other.times(this)
             else -> Multiply(this, other)
         }
     }

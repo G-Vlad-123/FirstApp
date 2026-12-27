@@ -1,6 +1,6 @@
 package com.example.firstapp.data
 
-class Fraction(internal var numerator: Number, internal var denominator: Number = 1.toNumber()): Number() {
+class Fraction(internal var numerator: Number, internal var denominator: Number): Number() {
     init {
         if (denominator.isZero()) {
             throw IllegalArgumentException("Denominator must be non-zero")

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -22,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
@@ -44,7 +46,7 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null) {
             trailingIcon = {
                 Button(
                     onClick = {
-                        if (retries != 0u) {
+                        if (correctAnswer != true && retries != 0u) {
                             correctAnswer = when {
                                 onSave != null && onSave(Save(state.toString(), retries)) -> true
                                 retries != 0u -> null
@@ -52,13 +54,22 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null) {
                             }
                             retries = retries?.dec()
                         }
+
+                        if (correctAnswer != true) {
+                            state.clearText()
+                        }
                     },
                     modifier = Modifier.padding(4.dp),
                     shape = RoundedCornerShape(12.dp),
                 ) {
                     Column(verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Save")
-                        if (retries != null) Text("Remaining amount: $retries", fontSize = TextUnit(10f, TextUnitType.Sp))
+                        if (correctAnswer ?: false) {
+                            Text("✓✓✓", fontWeight = FontWeight.Bold)
+                        }
+                        else {
+                            Text("Save")
+                            if (retries != null) Text("Remaining amount: $retries", fontSize = TextUnit(10f, TextUnitType.Sp))
+                        }
                     }
                 }
             }

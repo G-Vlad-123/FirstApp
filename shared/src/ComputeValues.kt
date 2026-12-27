@@ -26,6 +26,6 @@ fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Uni
         Box(Modifier.border(2.dp, Color.Black).padding(4.dp)) {
             Text("$a ${op.display} $b")
         }
-        Answer()
+        Answer(onSave = { save -> save.remainingRetries == 2u }, retryAmount = 5u)
     }
 }

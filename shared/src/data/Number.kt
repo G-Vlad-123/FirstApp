@@ -23,6 +23,13 @@ abstract class Number : Input, Comparable<Number> {
     override fun compareTo(other: Number) =
         this.toDouble().compareTo(other.toDouble())
 
+    override fun equals(other: Any?) = when (other) {
+        is Number -> this.toDouble().equals(other.toDouble())
+        else -> false
+    }
+
+    override fun hashCode() = this::class.hashCode()
+
     fun isZero() = this.compareTo(0.toNumber()) == 0
 
     fun isNonZero() = this.compareTo(0.toNumber()) != 0
