@@ -1,7 +1,19 @@
 package com.example.firstapp.data
 
-fun Int.toNumber(): Number {
+fun Int.toNumber(): Integer {
     return Integer(this)
+}
+
+fun Double.toNumber(): Real {
+    if (isNaN()) throw NumberFormatException("Cannot convert NaN to a valid Number")
+    if (isInfinite()) throw NumberFormatException("Cannot convert infinity to a valid Number")
+    return Real(this)
+}
+
+fun Double.toNumberOrNull(): Real? {
+    if (isNaN()) return null
+    if (isInfinite()) return null
+    return Real(this)
 }
 
 private sealed class Element
@@ -126,7 +138,7 @@ private class ReadingReal(var value: Double = 0.0): State() {
     }
 
     override fun finish(addElement: (Element) -> Unit) {
-        TODO("Numbers don't yet support arbitrary real values")
+        addElement(NumberElement(value.toNumber()))
     }
 }
 

@@ -1,0 +1,35 @@
+package com.example.firstapp.data
+
+// Should be guaranteed to not be neither NaN nor an infinity
+class Real(internal val value: Double): Number() {
+    override fun toDoubleOrNull(variables: Map<String, Double>?) = value
+    override fun toDouble(variables: Map<String, Double>?) = value
+
+    override fun plus(other: Number): Number {
+        return when (other) {
+            is Real -> Real(value + other.value)
+            is Integer -> Real(value + other.value)
+            is Fraction -> Fraction(other.numerator + this * other.denominator, other.denominator)
+            is Add -> other.plus(this)
+            is Negate -> this - other.number
+            else -> Add(this, other)
+        }
+    }
+
+    override fun negate() = Real(-value)
+
+    override fun times(other: Number): Number {
+        return when (other) {
+            is Real -> Real(value * other.value)
+            is Integer -> Real(value * other.value)
+            is Fraction -> Fraction(this * other.numerator, other.denominator)
+            is Add -> other.times(this)
+            is Multiply -> other.times(this)
+            is Negate -> -(this * other.number)
+            else -> Multiply(this, other)
+        }
+    }
+
+    // Not sure if I want to return Real(1/value) or Fraction(1, value)
+    override fun inverse(): Number = Fraction(1.toNumber(), this)
+}
