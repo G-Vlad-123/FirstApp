@@ -8,15 +8,13 @@ private sealed class Element
 private data class NumberElement(val number: Number) : Element()
 private data class OpElement(val op: Op) : Element()
 
-private const val symbols = "+-*/^!%"
-
 private sealed class State {
     open fun process(char: Char, addElement: (Element) -> Unit): State {
         return when {
             char.isWhitespace() -> processWhitespace(addElement)
             char.isDigit() -> processDigit(char, addElement)
             char.isLetter() -> processLetter(char, addElement)
-            char in symbols -> processSymbol(char, addElement)
+            char.isOp() -> processSymbol(char, addElement)
             char == '.' -> processDot(addElement)
             char == '(' -> processParenthesis(true, addElement)
             char == ')' -> processParenthesis(false, addElement)
@@ -137,18 +135,7 @@ private class ReadingSymbol(val symbol: Char): State() {
         else super.processDigit(digit, addElement)
 
     override fun finish(addElement: (Element) -> Unit) {
-        val op = when (symbol) {
-            '+' -> Op.ADD
-            '-' -> Op.SUBTRACT
-            '*' -> Op.MULTIPLY
-            '/' -> throw NotImplementedError("(ReadingSymbol as State).finish Op.DIVIDE") // TODO
-            '^' -> throw NotImplementedError("(ReadingSymbol as State).finish Op.EXPONENCIATE") // TODO
-            '!' -> throw NotImplementedError("(ReadingSymbol as State).finish Op.FACTORIALIZE") // TODO
-            '%' -> throw NotImplementedError("(ReadingSymbol as State).finish Op.PERCENT") // TODO
-            else -> throw ArithmeticException("Unknown Symbol $symbol")
-        }
-
-        addElement(OpElement(op))
+        addElement(OpElement(symbol.toOp()))
     }
 }
 
@@ -163,7 +150,7 @@ private class ReadingVariable(var name: String = ""): State() {
     }
 
     override fun finish(addElement: (Element) -> Unit) {
-        TODO("Numbers don't yet support variables")
+        addElement(NumberElement(Variable(name)))
     }
 }
 
