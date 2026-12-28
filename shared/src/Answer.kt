@@ -48,7 +48,7 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null) {
                     onClick = {
                         if (correctAnswer != true && retries != 0u) {
                             correctAnswer = when {
-                                onSave != null && onSave(Save(state.toString(), retries)) -> true
+                                onSave != null && onSave(Save(state.text.toString(), retries)) -> true
                                 retries != 0u -> null
                                 else -> false
                             }

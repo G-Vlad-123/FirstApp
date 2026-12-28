@@ -5,7 +5,15 @@ enum class Op(val display: Char) {
     SUBTRACT('-'),
     MULTIPLY('*'),
     DIVIDE('/'),
-    EXPONENTIATE('^'),
+    EXPONENTIATE('^');
+
+    fun compute(lhs: Number, rhs: Number) = when (this) {
+        Op.ADD -> lhs + rhs
+        Op.SUBTRACT -> lhs - rhs
+        Op.MULTIPLY -> lhs * rhs
+        Op.DIVIDE -> lhs / rhs
+        Op.EXPONENTIATE -> TODO("Add Number.pow") // lhs.pow(rhs)
+    }
 }
 
 fun Char.toOpOrNull() =

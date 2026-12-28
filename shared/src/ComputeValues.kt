@@ -16,16 +16,12 @@ import kotlin.random.Random
 fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Unit = {}) {
     val random = Random(seed)
 
-    val a: Double = random.nextDouble()
-    val b: Double = random.nextDouble()
-    val op: Op = when (random.nextDouble()) {
-        else -> Op.ADD
-    }
+    var text = "awaiting"
 
     Column {
         Box(Modifier.border(2.dp, Color.Black).padding(4.dp)) {
-            Text("$a ${op.display} $b")
+            Text(text)
         }
-        Answer(onSave = { save -> save.remainingRetries == 2u }, retryAmount = 5u)
+        Answer(onSave = { save -> text = save.answer.toString(); false }, retryAmount = 5u)
     }
 }

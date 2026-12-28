@@ -7,6 +7,7 @@ fun Int.toNumber(): Number {
 private sealed class Element
 private data class NumberElement(val number: Number) : Element()
 private data class OpElement(val op: Op) : Element()
+private object EOF : Element()
 
 private sealed class State {
     open fun process(char: Char, addElement: (Element) -> Unit): State {
@@ -63,16 +64,18 @@ private object ReadingNothing : State() {
 
 private class ReadingParenthesis: State() {
     var contents: String = ""
+    var depth = 0
 
     override fun process(char: Char, addElement: (Element) -> Unit): State {
-        var depth = 0u
-
         when (char) {
-            '(' -> depth++
-            ')' -> try { depth-- } catch (_: ArithmeticException) {
-                val number = contents.toNumber()
-                addElement(NumberElement(number))
-                return ReadingNothing
+            '(' -> depth += 1
+            ')' -> {
+                depth -= 1
+                if (depth < 0) {
+                    val number = contents.toNumber()
+                    addElement(NumberElement(number))
+                    return ReadingNothing
+                }
             }
             else -> contents += char
         }
@@ -155,7 +158,61 @@ private class ReadingVariable(var name: String = ""): State() {
 }
 
 private fun List<Element>.mergeElements(): Number {
-    TODO("Merging parsed elements not yet implemented.")
+    fun Op.precedenceLeft() = when (this) {
+        Op.ADD -> 10
+        Op.SUBTRACT -> 10
+        Op.MULTIPLY -> 20
+        Op.DIVIDE -> 20
+        Op.EXPONENTIATE -> 31
+    }
+
+    fun Op.precedenceRight() = when (this) {
+        Op.ADD -> 11
+        Op.SUBTRACT -> 11
+        Op.MULTIPLY -> 21
+        Op.DIVIDE -> 21
+        Op.EXPONENTIATE -> 30
+    }
+
+    var current = 0
+
+    fun next(): Element {
+        val next = this.getOrElse(current, { EOF })
+        current++
+        return next
+    }
+
+    fun peek() = this.getOrElse(current + 1, { EOF })
+
+    fun parseElement(rhsPrecedence: Int): Number {
+        var leftNumber = when (val it = next()) {
+            is NumberElement -> it.number
+            is OpElement -> if (it.op == Op.SUBTRACT) {
+                when (val it2 = next()) {
+                    is NumberElement -> it2.number
+                    else -> throw ArithmeticException("Unexpected ${it.op}")
+                }
+            } else throw ArithmeticException("Unexpected ${it.op}")
+            is EOF -> throw NumberFormatException("Unexpected empty expression")
+        }
+
+        while (true) {
+            val op = when (val it = peek()) {
+                is EOF -> return leftNumber
+                is OpElement -> it.op
+                else -> throw ArithmeticException("Unexpected number") // FIXME: There is a bug here and I am not sure what yet
+            }
+            val lhsPrecedence = op.precedenceLeft()
+            if (lhsPrecedence < rhsPrecedence) break
+            val _ = next()
+            val rightNumber = parseElement(op.precedenceRight())
+            leftNumber = op.compute(leftNumber, rightNumber)
+        }
+
+        return leftNumber
+    }
+
+    return parseElement(Int.MIN_VALUE)
 }
 
 fun String.toNumber(): Number {
