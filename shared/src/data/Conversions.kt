@@ -177,12 +177,12 @@ private fun List<Element>.mergeElements(): Number {
     var current = 0
 
     fun next(): Element {
-        val next = this.getOrElse(current, { EOF })
+        val next = this.getOrElse(current) { EOF }
         current++
         return next
     }
 
-    fun peek() = this.getOrElse(current + 1, { EOF })
+    fun peek() = this.getOrElse(current + 1) { EOF }
 
     fun parseElement(rhsPrecedence: Int): Number {
         var leftNumber = when (val it = next()) {
