@@ -202,9 +202,9 @@ private fun List<Element>.mergeElements(): Number {
             is OpElement -> if (it.op == Op.SUBTRACT) {
                 when (val it2 = next()) {
                     is NumberElement -> it2.number
-                    else -> throw ArithmeticException("Unexpected ${it.op}")
+                    else -> throw NumberFormatException("Unexpected ${it.op}")
                 }
-            } else throw ArithmeticException("Unexpected ${it.op}")
+            } else throw NumberFormatException("Unexpected ${it.op}")
             is EOF -> throw NumberFormatException("Unexpected empty expression")
         }
 
@@ -212,7 +212,7 @@ private fun List<Element>.mergeElements(): Number {
             val op = when (val it = peek()) {
                 is EOF -> return leftNumber
                 is OpElement -> it.op
-                else -> throw ArithmeticException("Unexpected number") // FIXME: There is a bug here and I am not sure what yet
+                is NumberElement -> throw NumberFormatException("Unexpected number ${it.number.toDouble()}") // FIXME: There is a bug here and I am not sure what yet
             }
             val lhsPrecedence = op.precedenceLeft()
             if (lhsPrecedence < rhsPrecedence) break
