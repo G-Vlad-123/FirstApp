@@ -15,16 +15,3 @@ enum class Op(val display: Char) {
         Op.EXPONENTIATE -> TODO("Add Number.pow") // lhs.pow(rhs)
     }
 }
-
-fun Char.toOpOrNull() =
-    when (this) {
-        '+' -> Op.ADD
-        '-' -> Op.SUBTRACT
-        '*' -> Op.MULTIPLY
-        '/' -> Op.DIVIDE
-        '^' -> Op.EXPONENTIATE
-        else -> null
-    }
-
-fun Char.toOp() = this.toOpOrNull() ?: throw IllegalStateException("Unknown op: $this")
-fun Char.isOp() = this.toOpOrNull() != null

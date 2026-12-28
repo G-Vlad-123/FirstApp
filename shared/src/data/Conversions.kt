@@ -16,6 +16,19 @@ fun Double.toNumberOrNull(): Real? {
     return Real(this)
 }
 
+fun Char.toOpOrNull() =
+    when (this) {
+        '+' -> Op.ADD
+        '-' -> Op.SUBTRACT
+        '*' -> Op.MULTIPLY
+        '/' -> Op.DIVIDE
+        '^' -> Op.EXPONENTIATE
+        else -> null
+    }
+
+fun Char.toOp() = this.toOpOrNull() ?: throw IllegalStateException("Unknown op: $this")
+fun Char.isOp() = this.toOpOrNull() != null
+
 private sealed class Element
 private data class NumberElement(val number: Number) : Element()
 private data class OpElement(val op: Op) : Element()
