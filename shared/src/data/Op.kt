@@ -6,8 +6,6 @@ enum class Op(val display: Char) {
     MULTIPLY('*'),
     DIVIDE('/'),
     EXPONENTIATE('^'),
-    FACTORIALIZE('!'),
-    PERCENT('%'),
 }
 
 fun Char.toOpOrNull() =
@@ -17,8 +15,6 @@ fun Char.toOpOrNull() =
         '*' -> Op.MULTIPLY
         '/' -> Op.DIVIDE
         '^' -> Op.EXPONENTIATE
-        '!' -> Op.FACTORIALIZE
-        '%' -> Op.PERCENT
         else -> null
     }
 
