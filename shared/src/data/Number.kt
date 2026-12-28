@@ -1,10 +1,10 @@
 package com.example.firstapp.data
 
 // I assume that both addition and multiplication are commutative
-abstract class Number : Input, Comparable<Number> {
-    abstract fun toDouble(): Double
+abstract class Number : Comparable<Number> {
+    abstract fun toDoubleOrNull(variables: Map<String, Double>? = null): Double?
 
-    override fun evaluate() = arrayOf(this).iterator()
+    open fun toDouble(variables: Map<String, Double>? = null) = this.toDoubleOrNull(variables) ?: throw NumberFormatException("Cannot convert $this to double")
 
     abstract operator fun plus(other: Number): Number
     abstract fun negate(): Number
@@ -23,16 +23,20 @@ abstract class Number : Input, Comparable<Number> {
     override fun compareTo(other: Number) =
         this.toDouble().compareTo(other.toDouble())
 
-    override fun equals(other: Any?) = when (other) {
-        is Number -> this.toDouble().equals(other.toDouble())
-        else -> false
+    override fun equals(other: Any?): Boolean {
+        return when (other) {
+            is Number -> (this.toDoubleOrNull() ?: (return false)) == (other.toDoubleOrNull() ?: (return false))
+            is Int -> (this.toDoubleOrNull() ?: (return false)) == other.toDouble()
+            is Double -> (this.toDoubleOrNull() ?: (return false)) == other
+            else -> false
+        }
     }
 
     override fun hashCode() = this::class.hashCode()
 
-    fun isZero() = this.compareTo(0.toNumber()) == 0
+    fun isZero() = this == 0.toNumber()
 
-    fun isNonZero() = this.compareTo(0.toNumber()) != 0
+    fun isNonZero() = this != 0.toNumber()
 
     fun isNegative() = this <= 0.toNumber()
     fun isPositive() = this >= 0.toNumber()

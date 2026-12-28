@@ -4,8 +4,6 @@ fun Int.toNumber(): Number {
     return Integer(this)
 }
 
-fun List<Number>.toNumberList() = NumberList(numbers = this.map { it }.toTypedArray())
-
 private sealed class Element
 private data class NumberElement(val number: Number) : Element()
 private data class OpElement(val op: Op) : Element()

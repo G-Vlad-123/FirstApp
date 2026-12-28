@@ -16,8 +16,12 @@ class Fraction(internal var numerator: Number, internal var denominator: Number)
         }
     }
 
-    override fun toDouble(): Double {
-        return numerator.toDouble() / denominator.toDouble()
+    override fun toDoubleOrNull(variables: Map<String, Double>?): Double? {
+        return (numerator.toDoubleOrNull(variables) ?: return null) / (denominator.toDoubleOrNull(variables) ?: return null)
+    }
+
+    override fun toDouble(variables: Map<String, Double>?): Double {
+        return numerator.toDouble(variables) / denominator.toDouble(variables)
     }
 
     override fun plus(other: Number): Fraction {

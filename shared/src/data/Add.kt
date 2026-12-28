@@ -1,13 +1,23 @@
 package com.example.firstapp.data
 
 internal class Add(vararg numbers: Number) : Number() {
-    internal val numbers = NumberList(*numbers)
+    internal val numbers = numbers.toList()
 
-    override fun toDouble(): Double {
+    override fun toDoubleOrNull(variables: Map<String, Double>?): Double? {
+        var sum = 0.0
+
+        for (number in numbers) {
+            sum += number.toDoubleOrNull(variables) ?: return null
+        }
+
+        return sum
+    }
+
+    override fun toDouble(variables: Map<String, Double>?): Double {
         var sum = 0.0
 
         numbers.forEach {
-            sum += it.toDouble()
+            sum += it.toDouble(variables)
         }
 
         return sum
