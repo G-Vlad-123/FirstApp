@@ -1,6 +1,7 @@
 package com.example.firstapp
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -21,6 +22,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.TextUnit
@@ -28,20 +30,29 @@ import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import com.example.firstapp.data.Number
 import com.example.firstapp.data.toNumber
-import kotlinx.datetime.DateTimeUnit
-import kotlinx.datetime.until
-import kotlin.time.Clock
-import kotlin.time.Instant
 
 @Composable
-fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null, excludeVariables: Boolean = false) {
+fun Answer(
+    onSave: ((Save) -> Boolean)? = null,
+    retryAmount: UInt? = null,
+    excludeVariables: Boolean = false,
+    maximumAnswerLength: UInt? = null,
+) {
     var state by remember { mutableStateOf( TextFieldState() ) }
     var retries by remember { mutableStateOf(retryAmount) }
     var correctAnswer: Boolean? by remember { mutableStateOf(null) }
 
-    var sinceMalformedAnswer: Instant? by remember { mutableStateOf(null) }
+    var malformedAnswer: Boolean by remember { mutableStateOf(false) }
+
+    var labelText by remember { mutableStateOf("Answer") }
 
     fun onTrySave() {
+        if (maximumAnswerLength != null && state.text.length > maximumAnswerLength.toLong()) {
+            labelText = "Answer (Too long, at most $maximumAnswerLength characters allowed)"
+            malformedAnswer = true
+            return
+        }
+
         if (correctAnswer != true && retries != 0u) {
             correctAnswer = when {
                 onSave != null -> {
@@ -49,12 +60,15 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null, exclu
 
                     try {
                         save = Save(state.text.toString(), retries)
-                    } catch (_: Exception) {
-                        sinceMalformedAnswer = Clock.System.now()
+                    } catch (e: Exception) {
+                        labelText = "Answer (${e.message})"
+                        malformedAnswer = true
+                        state.clearText()
                         return
                     }
 
-                    sinceMalformedAnswer = null
+                    malformedAnswer = false
+
                     onSave(save)
                 }
                 retries != 0u -> null
@@ -64,14 +78,15 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null, exclu
         }
 
         if (correctAnswer != true) {
+            labelText = "Answer (Wrong)"
             state.clearText()
         }
+        else labelText = "Answer"
     }
 
     fun onKeyEvent(keyEvent: KeyEvent): Boolean {
-        when (keyEvent.key) {
-            Key.Spacebar -> return true
-            Key.Enter -> onTrySave()
+        if (keyEvent.key == Key.Enter && state.text.isNotEmpty()) {
+             onTrySave()
         }
 
         return false
@@ -82,6 +97,7 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null, exclu
             .widthIn(min = 120.dp)
             .fillMaxWidth(0.8f)
             .onPreviewKeyEvent { onKeyEvent(it) }
+            .focusGroup()
     ) {
         TextField(
             state = state,
@@ -93,7 +109,7 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null, exclu
                 .border(2.dp, Color.Gray, shape = RoundedCornerShape(12.dp)),
             shape = RoundedCornerShape(12.dp),
 
-            label = { Text("Answer", fontStyle = FontStyle.Italic) },
+            label = { Text(labelText, fontStyle = FontStyle.Italic) },
             labelPosition = TextFieldLabelPosition.Inside(isAlwaysMinimized = true),
 
             trailingIcon = {
@@ -114,15 +130,19 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null, exclu
                 }
             },
             keyboardOptions = KeyboardOptions()
+                .copy(keyboardType = if (excludeVariables) KeyboardType.DecimalSigned else KeyboardType.Text)
                 .copy(capitalization = KeyboardCapitalization.None)
-                .copy(autoCorrectEnabled = false)
-                .copy(keyboardType = if (excludeVariables) KeyboardType.Number else KeyboardType.Text),
+                .copy(showKeyboardOnFocus = true)
+                .copy(imeAction = ImeAction.Done)
+                .copy(autoCorrectEnabled = false),
 
-            isError = if (sinceMalformedAnswer != null) sinceMalformedAnswer!!.until(other = Clock.System.now(), unit = DateTimeUnit.MILLISECOND) < 100L else false,
+            isError = malformedAnswer,
+
+            readOnly = correctAnswer ?: false,
         )
     }
 }
 
 data class Save(private val givenAnswer: String, val remainingRetries: UInt?) {
-    val answer: Number = givenAnswer.toNumber()
+    val answer: Number = givenAnswer.replace('.', ',').toNumber()
 }
