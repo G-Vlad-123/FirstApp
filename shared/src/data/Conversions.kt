@@ -223,7 +223,7 @@ private fun List<Element>.mergeElements(): Number {
             val op = when (val it = peek()) {
                 is EOF -> return leftNumber
                 is OpElement -> it.op
-                is NumberElement -> throw NumberFormatException("Unexpected number ${it.number.toDouble()}") // FIXME: There is a bug here and I am not sure what yet
+                is NumberElement -> throw NumberFormatException("Unexpected number ${it.number.toDouble()}")
             }
             val lhsPrecedence = op.precedenceLeft()
             if (lhsPrecedence < rhsPrecedence) break
