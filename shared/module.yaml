@@ -12,6 +12,7 @@ dependencies:
   - $compose.hotReload.runtimeApi
   - $libs.androidx.lifecycle.viewmodel.compose
   - $libs.androidx.lifecycle.runtime.compose
+  - org.jetbrains.kotlinx:kotlinx-datetime:0.7.1
 
 dependencies@android:
   - $compose.uiTooling

@@ -22,6 +22,6 @@ fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Uni
         Box(Modifier.border(2.dp, Color.Black).padding(4.dp)) {
             Text(text)
         }
-        Answer(onSave = { save -> text = save.answer.toString(); false })
+        Answer(onSave = { save -> text = save.answer.toString(); false }, excludeVariables = true)
     }
 }
