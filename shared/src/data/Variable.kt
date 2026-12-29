@@ -15,7 +15,7 @@ class Variable(val variable: String): Number() {
 
     override fun times(other: Number): Number = Multiply(other, this)
 
-    override fun inverse(): Number = Fraction(1.toNumber(), this)
+    override fun inverse(): Number = Fraction(ONE, this)
 
     override fun pow(exponent: Number): Number = Pow(this, exponent)
 

@@ -38,7 +38,7 @@ class Real(internal val value: Double): Number() {
     }
 
     // Not sure if I want to return Real(1/value) or Fraction(1, value)
-    override fun inverse(): Number = Fraction(1.toNumber(), this)
+    override fun inverse(): Number = Fraction(ONE, this)
 
     override fun pow(exponent: Number): Number {
         return when (exponent) {

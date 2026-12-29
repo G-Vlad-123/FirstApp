@@ -14,5 +14,5 @@ internal class Negate(val number: Number): Number() {
 
     override fun inverse() = Negate(number.inverse())
 
-    override fun pow(exponent: Number) = (-1).toNumber().pow(exponent) * number.pow(exponent)
+    override fun pow(exponent: Number) = ONE.negate().pow(exponent) * number.pow(exponent)
 }

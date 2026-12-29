@@ -31,7 +31,7 @@ class Integer(internal val value: Int): Number() {
         }
     }
 
-    override fun inverse() = Fraction(1.toNumber(), this)
+    override fun inverse() = Fraction(ONE, this)
 
     override fun pow(exponent: Number): Number {
         return when (exponent) {
@@ -44,7 +44,7 @@ class Integer(internal val value: Int): Number() {
 
     internal fun pow(exponent: Int): Number {
         if (exponent < 0) return pow(-exponent).inverse()
-        if (exponent == 0) return 1.toNumber()
+        if (exponent == 0) return ONE
         if (exponent == 1) return this
 
         val pow = pow(exponent / 2)

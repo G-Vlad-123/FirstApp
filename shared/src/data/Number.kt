@@ -19,8 +19,8 @@ abstract class Number : Comparable<Number> {
 
     abstract fun pow(exponent: Number): Number
 
-    open fun sqrt() = pow((1 / 2).toNumber())
-    open fun cbrt() = pow((1 / 3).toNumber())
+    open fun sqrt() = pow(2.toNumber().inverse())
+    open fun cbrt() = pow(3.toNumber().inverse())
 
     fun inc() = this + 1.toNumber()
     fun dec() = this - 1.toNumber()
@@ -37,15 +37,20 @@ abstract class Number : Comparable<Number> {
         }
     }
 
+    open fun isAproximate(other: Number) = (this - other).absolute() < 1e-7.toNumber()
+
     override fun hashCode() = this::class.hashCode()
 
-    fun isZero() = this == 0.toNumber()
+    open fun isZero() = this == ZERO
 
-    fun isNonZero() = this != 0.toNumber()
+    open fun isNegative() = this < ZERO
+    open fun isPositive() = this > ZERO
 
-    fun isNegative() = this <= 0.toNumber()
-    fun isPositive() = this >= 0.toNumber()
+    open fun absolute() = if (this.isPositive()) this else -this
 
-    fun absolute() = if (this.isPositive()) this else -this
+    companion object {
+        val ZERO: Number = 0.toNumber()
+        val ONE: Number = 0.toNumber()
+    }
 }
 

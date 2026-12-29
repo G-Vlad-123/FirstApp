@@ -12,7 +12,7 @@ class Fraction(internal var numerator: Number, internal var denominator: Number)
         }
 
         if (numerator.isZero())  {
-            denominator = 1.toNumber()
+            denominator = ONE
         }
     }
 
@@ -46,7 +46,7 @@ class Fraction(internal var numerator: Number, internal var denominator: Number)
         }
     }
 
-    override fun inverse() = if (numerator != 1.toNumber()) Fraction(denominator, numerator) else denominator
+    override fun inverse() = if (numerator != ONE) Fraction(denominator, numerator) else denominator
 
     override fun div(other: Number): Fraction {
         return when (other) {
