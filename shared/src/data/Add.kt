@@ -23,6 +23,8 @@ internal class Add(vararg numbers: Number) : Number() {
         return sum
     }
 
+    override fun toString(): String = numbers.joinToString(separator = " + ")
+
     override fun plus(other: Number) =
         Add(numbers = numbers.plus(other).map { it }.toTypedArray())
 
@@ -37,4 +39,6 @@ internal class Add(vararg numbers: Number) : Number() {
 
     override fun pow(exponent: Number): Number =
         Pow(this, exponent)
+
+    override fun floor(): Number = Floor(this)
 }

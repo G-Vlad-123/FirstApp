@@ -11,6 +11,8 @@ internal class Multiply(vararg numbers: Number): Number() {
             }
         }
 
+    override fun toString() = numbers.joinToString(separator = " * ")
+
     override fun plus(other: Number) = Add(this, other)
 
     override fun negate() = Negate(this)
@@ -23,4 +25,6 @@ internal class Multiply(vararg numbers: Number): Number() {
 
     override fun pow(exponent: Number): Number =
         Pow(this, exponent)
+
+    override fun floor() = Floor(this)
 }

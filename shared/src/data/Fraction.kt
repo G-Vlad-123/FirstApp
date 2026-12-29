@@ -24,6 +24,8 @@ class Fraction(internal var numerator: Number, internal var denominator: Number)
         return numerator.toDouble(variables) / denominator.toDouble(variables)
     }
 
+    override fun toString() = "${numerator.toInnerString()} / ${denominator.toInnerString()}"
+
     override fun plus(other: Number): Fraction {
         return when (other) {
             is Fraction -> when {
@@ -58,4 +60,6 @@ class Fraction(internal var numerator: Number, internal var denominator: Number)
     override fun pow(exponent: Number) =
         if (exponent.isPositive()) Fraction(numerator.pow(exponent), denominator.pow(exponent))
         else Fraction(denominator.pow(exponent), numerator.pow(exponent))
+
+    override fun floor(): Number = Floor(this)
 }

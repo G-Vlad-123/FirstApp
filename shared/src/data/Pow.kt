@@ -9,6 +9,8 @@ class Pow(internal val base: Number, internal val exponent: Number): Number() {
 
     override fun toDouble(variables: Map<String, Double>?) = base.toDouble(variables).pow(exponent.toDouble(variables))
 
+    override fun toString(): String = "${base.toInnerString()} ^ ${exponent.toInnerString()}"
+
     override fun plus(other: Number): Number = Add(this, other)
 
     override fun negate(): Number = Negate(this)
@@ -28,4 +30,6 @@ class Pow(internal val base: Number, internal val exponent: Number): Number() {
     override fun pow(exponent: Number) = Pow(base, this.exponent * exponent)
     override fun sqrt() = Pow(base, exponent / 2.toNumber())
     override fun cbrt() = Pow(base, exponent / 3.toNumber())
+
+    override fun floor(): Number = Floor(this)
 }

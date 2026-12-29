@@ -4,6 +4,8 @@ internal class Negate(val number: Number): Number() {
     override fun toDoubleOrNull(variables: Map<String, Double>?) = number.toDoubleOrNull(variables)?.unaryMinus()
     override fun toDouble(variables: Map<String, Double>?) = -number.toDouble(variables)
 
+    override fun toString(): String = "-${number.toInnerString()}"
+
     override fun plus(other: Number) = other.minus(number)
     override fun minus(other: Number) = other.plus(number)
 
@@ -15,4 +17,6 @@ internal class Negate(val number: Number): Number() {
     override fun inverse() = Negate(number.inverse())
 
     override fun pow(exponent: Number) = ONE.negate().pow(exponent) * number.pow(exponent)
+
+    override fun floor(): Number = Floor(this)
 }

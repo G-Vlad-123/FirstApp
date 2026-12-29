@@ -6,6 +6,9 @@ class Integer(internal val value: Int): Number() {
     override fun toDoubleOrNull(variables: Map<String, Double>?): Double = value.toDouble()
     override fun toDouble(variables: Map<String, Double>?): Double = value.toDouble()
 
+    override fun toString() = value.toString()
+    override val inlineInInnerString = true
+
     override fun plus(other: Number): Number {
         return when (other) {
             is Integer -> Integer(value + other.value)
@@ -54,4 +57,9 @@ class Integer(internal val value: Int): Number() {
 
     override fun sqrt() = Real(kotlin.math.sqrt(value.toDouble()))
     override fun cbrt() = Real(kotlin.math.cbrt(value.toDouble()))
+
+    override fun floor(): Number = this
+    override fun ceil(): Number = this
+    override fun round(): Number = this
+    override fun decimalPart(): Number = ZERO
 }

@@ -13,7 +13,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.example.firstapp.data.Op
 import com.example.firstapp.data.toNumber
 import kotlin.random.Random
 
@@ -29,6 +28,6 @@ fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Uni
             .padding(4.dp)) {
             Text(text)
         }
-        Answer(onSave = { save -> text = save.answer.toString(); save.answer.isAproximate(5.toNumber()) }, excludeVariables = false, maximumAnswerLength = 2u)
+        Answer(onSave = { save -> text = save.answer.toString(); save.answer.isApproximate(5.toNumber()) }, excludeVariables = false, maximumAnswerLength = 2u)
     }
 }

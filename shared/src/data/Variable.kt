@@ -3,8 +3,11 @@ package com.example.firstapp.data
 class Variable(val variable: String): Number() {
     class VariableNotAssignedValue(val variable: String, override val message: String? = "Variable $variable not assigned") : NumberFormatException(message)
 
-    override fun toDoubleOrNull(variables: Map<String, Double>?) =
-        defaultMap.plus(map = variables ?: mapOf())[variable]
+    override fun toDoubleOrNull(variables: Map<String, Double>?): Double? =
+        defaultContext.mapValues( { [_, value] -> value.toDoubleOrNull(variables) } ).plus(map = variables ?: mapOf())[variable]
+
+    override fun toString() = variable
+    override val inlineInInnerString = true
 
     override fun toDouble(variables: Map<String, Double>?) =
         this.toDoubleOrNull() ?: throw VariableNotAssignedValue(variable)
@@ -19,15 +22,11 @@ class Variable(val variable: String): Number() {
 
     override fun pow(exponent: Number): Number = Pow(this, exponent)
 
+    override fun floor(): Number = Floor(this)
+
     companion object {
         val PI = Variable("pi")
         val TAU = Variable("tau")
         val E = Variable("e")
-
-        val defaultMap = mapOf(
-            "pi" to kotlin.math.PI,
-            "tau" to kotlin.math.TAU,
-            "e" to kotlin.math.E,
-        )
     }
 }
