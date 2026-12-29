@@ -17,6 +17,11 @@ abstract class Number : Comparable<Number> {
 
     open operator fun div(other: Number) = this.times(other.inverse())
 
+    abstract fun pow(exponent: Number): Number
+
+    open fun sqrt() = pow((1 / 2).toNumber())
+    open fun cbrt() = pow((1 / 3).toNumber())
+
     fun inc() = this + 1.toNumber()
     fun dec() = this - 1.toNumber()
 

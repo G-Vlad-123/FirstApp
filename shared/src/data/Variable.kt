@@ -17,6 +17,8 @@ class Variable(val variable: String): Number() {
 
     override fun inverse(): Number = Fraction(1.toNumber(), this)
 
+    override fun pow(exponent: Number): Number = Pow(this, exponent)
+
     companion object {
         val PI = Variable("pi")
         val TAU = Variable("tau")

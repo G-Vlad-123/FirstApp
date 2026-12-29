@@ -1,5 +1,7 @@
 package com.example.firstapp.data
 
+import kotlin.math.pow
+
 class Integer(internal val value: Int): Number() {
     override fun toDoubleOrNull(variables: Map<String, Double>?): Double = value.toDouble()
     override fun toDouble(variables: Map<String, Double>?): Double = value.toDouble()
@@ -30,4 +32,26 @@ class Integer(internal val value: Int): Number() {
     }
 
     override fun inverse() = Fraction(1.toNumber(), this)
+
+    override fun pow(exponent: Number): Number {
+        return when (exponent) {
+            is Integer -> pow(exponent.value)
+            is Real -> Real(value.toDouble().pow(exponent.value))
+            is Negate -> this.pow(exponent.number).inverse()
+            else -> Pow(this, exponent)
+        }
+    }
+
+    internal fun pow(exponent: Int): Number {
+        if (exponent < 0) return pow(-exponent).inverse()
+        if (exponent == 0) return 1.toNumber()
+        if (exponent == 1) return this
+
+        val pow = pow(exponent / 2)
+
+        return if (exponent % 2 == 0) pow * pow else pow * pow * this
+    }
+
+    override fun sqrt() = Real(kotlin.math.sqrt(value.toDouble()))
+    override fun cbrt() = Real(kotlin.math.cbrt(value.toDouble()))
 }

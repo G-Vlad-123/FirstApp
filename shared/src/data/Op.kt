@@ -8,10 +8,10 @@ enum class Op(val display: Char) {
     EXPONENTIATE('^');
 
     fun compute(lhs: Number, rhs: Number) = when (this) {
-        Op.ADD -> lhs + rhs
-        Op.SUBTRACT -> lhs - rhs
-        Op.MULTIPLY -> lhs * rhs
-        Op.DIVIDE -> lhs / rhs
-        Op.EXPONENTIATE -> TODO("Add Number.pow") // lhs.pow(rhs)
+        ADD -> lhs + rhs
+        SUBTRACT -> lhs - rhs
+        MULTIPLY -> lhs * rhs
+        DIVIDE -> lhs / rhs
+        EXPONENTIATE -> lhs.pow(rhs)
     }
 }

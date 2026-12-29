@@ -54,4 +54,8 @@ class Fraction(internal var numerator: Number, internal var denominator: Number)
             else -> Fraction(numerator, denominator * other)
         }
     }
+
+    override fun pow(exponent: Number) =
+        if (exponent.isPositive()) Fraction(numerator.pow(exponent), denominator.pow(exponent))
+        else Fraction(denominator.pow(exponent), numerator.pow(exponent))
 }

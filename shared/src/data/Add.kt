@@ -34,4 +34,7 @@ internal class Add(vararg numbers: Number) : Number() {
 
     override fun inverse() =
         Fraction(1.toNumber(), this)
+
+    override fun pow(exponent: Number): Number =
+        Pow(this, exponent)
 }

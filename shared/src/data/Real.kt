@@ -1,7 +1,14 @@
 package com.example.firstapp.data
 
+import kotlin.math.pow
+
 // Should be guaranteed to not be neither NaN nor an infinity
 class Real(internal val value: Double): Number() {
+    init {
+        if (value.isNaN()) throw NumberFormatException("Cannot convert NaN to a valid Number")
+        if (value.isInfinite()) throw NumberFormatException("Cannot convert infinity to a valid Number")
+    }
+
     override fun toDoubleOrNull(variables: Map<String, Double>?) = value
     override fun toDouble(variables: Map<String, Double>?) = value
 
@@ -32,4 +39,16 @@ class Real(internal val value: Double): Number() {
 
     // Not sure if I want to return Real(1/value) or Fraction(1, value)
     override fun inverse(): Number = Fraction(1.toNumber(), this)
+
+    override fun pow(exponent: Number): Number {
+        return when (exponent) {
+            is Integer -> Real(value.pow(exponent.value))
+            is Real -> Real(value.pow(exponent.value))
+            is Negate -> this.pow(exponent.number).inverse()
+            else -> Pow(this, exponent)
+        }
+    }
+
+    override fun sqrt() = Real(kotlin.math.sqrt(value))
+    override fun cbrt() = Real(kotlin.math.cbrt(value))
 }

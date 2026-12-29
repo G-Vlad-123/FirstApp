@@ -5,8 +5,6 @@ fun Int.toNumber(): Integer {
 }
 
 fun Double.toNumber(): Real {
-    if (isNaN()) throw NumberFormatException("Cannot convert NaN to a valid Number")
-    if (isInfinite()) throw NumberFormatException("Cannot convert infinity to a valid Number")
     return Real(this)
 }
 

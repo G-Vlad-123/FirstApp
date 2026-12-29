@@ -13,4 +13,8 @@ internal class Negate(val number: Number): Number() {
     override fun div(other: Number) = Negate(number / other)
 
     override fun inverse() = Negate(number.inverse())
+
+    override fun pow(exponent: Number): Number {
+        TODO("Not yet implemented")
+    }
 }

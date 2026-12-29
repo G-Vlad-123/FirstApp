@@ -20,4 +20,7 @@ internal class Multiply(vararg numbers: Number): Number() {
 
     override fun inverse() =
         Multiply(numbers = numbers.map { it.inverse() }.toTypedArray())
+
+    override fun pow(exponent: Number): Number =
+        Pow(this, exponent)
 }
