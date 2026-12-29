@@ -36,11 +36,16 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null) {
     var retries by remember { mutableStateOf(retryAmount) }
     var correctAnswer: Boolean? by remember { mutableStateOf(null) }
 
-    Column(modifier = Modifier.widthIn(min = 120.dp).fillMaxWidth(0.8f)) {
+    Column(modifier = Modifier
+        .widthIn(min = 120.dp)
+        .fillMaxWidth(0.8f)) {
         TextField(
             state,
             label = { Text("Answer", fontStyle = FontStyle.Italic) },
-            modifier = Modifier.fillMaxWidth().height(80.dp).border(2.dp, Color.Gray, shape = RoundedCornerShape(12.dp)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(80.dp)
+                .border(2.dp, Color.Gray, shape = RoundedCornerShape(12.dp)),
             labelPosition = TextFieldLabelPosition.Inside(isAlwaysMinimized = true),
             shape = RoundedCornerShape(12.dp),
             trailingIcon = {
@@ -78,5 +83,9 @@ fun Answer(onSave: ((Save) -> Boolean)? = null, retryAmount: UInt? = null) {
 }
 
 data class Save(private val givenAnswer: String, val remainingRetries: UInt?) {
-    val answer: Number = givenAnswer.toNumber()
+    val answer: Number = try { givenAnswer.toNumber() } catch (e: Exception) { println("exception: $e"); 0.toNumber() }
+
+    init {
+        println("answer: ${answer.toDouble()}")
+    }
 }

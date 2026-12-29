@@ -207,7 +207,7 @@ private fun List<Element>.mergeElements(): Number {
         return next
     }
 
-    fun peek() = this.getOrElse(current + 1) { EOF }
+    fun peek() = this.getOrElse(current) { EOF }
 
     fun parseElement(rhsPrecedence: Int): Number {
         var leftNumber = when (val it = next()) {
