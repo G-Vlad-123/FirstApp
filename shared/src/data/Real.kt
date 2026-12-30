@@ -12,7 +12,9 @@ class Real(internal val value: Double): Number() {
     override fun toDoubleOrNull(variables: Map<String, Double>?) = value
     override fun toDouble(variables: Map<String, Double>?) = value
 
-    override fun toString() = value.toString()
+    override fun toString() =
+        if (value != kotlin.math.floor(value)) value.toString()
+        else value.toInt().toString()
     override val inlineInInnerString = true
 
     override fun plus(other: Number): Number {
@@ -55,7 +57,7 @@ class Real(internal val value: Double): Number() {
     override fun sqrt() = Real(kotlin.math.sqrt(value))
     override fun cbrt() = Real(kotlin.math.cbrt(value))
 
-    override fun floor(): Number = Real(kotlin.math.floor(value))
-    override fun ceil(): Number = Real(kotlin.math.ceil(value))
-    override fun round(): Number = Real(kotlin.math.round(value))
+    override fun floor(): Number = Integer(kotlin.math.floor(value).toInt())
+    override fun ceil(): Number = Integer(kotlin.math.ceil(value).toInt())
+    override fun round(): Number = Integer(kotlin.math.round(value).toInt())
 }

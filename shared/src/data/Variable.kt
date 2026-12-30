@@ -1,7 +1,10 @@
 package com.example.firstapp.data
 
-class Variable(val variable: String): Number() {
+class Variable(internal val variable: String): Number() {
     class VariableNotAssignedValue(val variable: String, override val message: String? = "Variable $variable not assigned") : NumberFormatException(message)
+
+    val name: String
+        get() = variable
 
     override fun toDoubleOrNull(variables: Map<String, Double>?): Double? =
         defaultContext.mapValues( { [_, value] -> value.toDoubleOrNull(variables) } ).plus(map = variables ?: mapOf())[variable]

@@ -1,6 +1,6 @@
 package com.example.firstapp.data
 
-internal class Multiply(vararg numbers: Number): Number() {
+class Multiply(vararg numbers: Number): Number() {
     internal val numbers = numbers.toList()
 
     override fun toDoubleOrNull(variables: Map<String, Double>?) =

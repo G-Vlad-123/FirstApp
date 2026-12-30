@@ -1,6 +1,6 @@
 package com.example.firstapp.data
 
-internal class Add(vararg numbers: Number) : Number() {
+class Add(vararg numbers: Number) : Number() {
     internal val numbers = numbers.toList()
 
     override fun toDoubleOrNull(variables: Map<String, Double>?): Double? {

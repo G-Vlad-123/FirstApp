@@ -2,7 +2,7 @@ package com.example.firstapp.data
 
 private fun Double.floor() = kotlin.math.floor(this)
 
-internal class Floor(val number: Number): Number() {
+class Floor(internal val number: Number): Number() {
     override fun toDoubleOrNull(variables: Map<String, Double>?) =
         number.toDoubleOrNull(variables)?.floor()
 

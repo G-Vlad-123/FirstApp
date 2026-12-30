@@ -1,6 +1,6 @@
 package com.example.firstapp.data
 
-internal class Negate(val number: Number): Number() {
+class Negate(internal val number: Number): Number() {
     override fun toDoubleOrNull(variables: Map<String, Double>?) = number.toDoubleOrNull(variables)?.unaryMinus()
     override fun toDouble(variables: Map<String, Double>?) = -number.toDouble(variables)
 

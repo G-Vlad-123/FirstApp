@@ -36,6 +36,7 @@ fun Answer(
     onSave: ((Save) -> Boolean)? = null,
     retryAmount: UInt? = null,
     excludeVariables: Boolean = false,
+    excludeSymbols: Boolean = false,
     maximumAnswerLength: UInt? = null,
 ) {
     var state by remember { mutableStateOf( TextFieldState() ) }
@@ -47,6 +48,18 @@ fun Answer(
     var labelText by remember { mutableStateOf("Answer") }
 
     fun onTrySave() {
+        if (excludeVariables && state.text.contains("[a-zA-Z]".toRegex())) {
+            labelText = "Answer (Variables not allowed)"
+            malformedAnswer = true
+            return
+        }
+
+        if (excludeSymbols && state.text.contains("[+\\-*/^!]".toRegex())) {
+            labelText = "Answer (Operands not allowed)"
+            malformedAnswer = true
+            return
+        }
+
         if (maximumAnswerLength != null && state.text.length > maximumAnswerLength.toLong()) {
             labelText = "Answer (Too long, at most $maximumAnswerLength characters allowed)"
             malformedAnswer = true
@@ -130,7 +143,7 @@ fun Answer(
                 }
             },
             keyboardOptions = KeyboardOptions()
-                .copy(keyboardType = if (excludeVariables) KeyboardType.DecimalSigned else KeyboardType.Text)
+                .copy(keyboardType = if (excludeVariables && excludeSymbols) KeyboardType.DecimalSigned else KeyboardType.Text)
                 .copy(capitalization = KeyboardCapitalization.None)
                 .copy(showKeyboardOnFocus = true)
                 .copy(imeAction = ImeAction.Done)
@@ -144,5 +157,5 @@ fun Answer(
 }
 
 data class Save(private val givenAnswer: String, val remainingRetries: UInt?) {
-    val answer: Number = givenAnswer.replace('.', ',').toNumber()
+    val answer: Number = givenAnswer.replace(',', '.').toNumber()
 }
