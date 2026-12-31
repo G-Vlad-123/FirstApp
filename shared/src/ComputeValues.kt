@@ -72,11 +72,7 @@ private enum class Equations(val difficulty: Difficulty) {
                 10.toNumber(),
             ).random()
             val scalar = random.nextInteger(2, 10)
-//            return Fraction(numerator * scalar, denominator * scalar)
-            return Fraction(
-                Multiply(numerator, scalar),
-                Multiply(denominator, scalar),
-            )
+            return Fraction(numerator * scalar, denominator * scalar)
         }
 
         return when (this) {
@@ -109,14 +105,14 @@ private enum class Equations(val difficulty: Difficulty) {
 
             FloorIncluded -> {
                 val floored = when (random.nextDouble()) {
-                    in 0.0..0.5 -> random.nextInteger(1, 21)
+                    in 0.0..0.5 -> random.nextNumber(0.1, 20.0).times(10).floor().times(0.1)
                     in 0.5..0.9 -> Add(
-                        random.nextInteger(1, 21),
-                        random.nextInteger(1, 21),
+                        random.nextNumber(0.1, 10.0).times(10).floor().times(0.1),
+                        random.nextNumber(0.1, 10.0).times(10).floor().times(0.1),
                     )
                     in 0.9..1.0 -> Multiply(
-                        random.nextInteger(1, 21),
-                        random.nextInteger(1, 21),
+                        random.nextNumber(0.1, 10.0).times(10).floor().times(0.1),
+                        random.nextNumber(0.1, 10.0).times(10).floor().times(0.1),
                     )
                     else -> throw NotImplementedError("Internal random values outside of [0, 1) are not handled")
                 }
@@ -177,17 +173,9 @@ private enum class Equations(val difficulty: Difficulty) {
             }
 
             All -> if (random.nextBoolean()) {
-                var add = Add()
-                for (_ in 1..random.nextInt(2, 5)) {
-                    add += entries.random(random).getEquation(random)
-                }
-                add
+                Add(entries.random(random).getEquation(random), entries.random(random).getEquation(random))
             } else {
-                var multiply = Multiply()
-                for (_ in 1..kotlin.math.max(random.nextInt(0, 3), 2)) {
-                    multiply *= entries.random(random).getEquation(random)
-                }
-                multiply
+                Multiply(entries.random(random).getEquation(random), entries.random(random).getEquation(random))
             }
         }
     }

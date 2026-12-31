@@ -27,7 +27,7 @@ fun App() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            ComputeValues(seed, difficulty = Difficulty.Medium)
+            ComputeValues(seed)
         }
     }
 }
