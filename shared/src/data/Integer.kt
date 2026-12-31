@@ -7,7 +7,7 @@ class Integer(internal val value: Int): Number() {
     override fun toDouble(variables: Map<String, Double>?): Double = value.toDouble()
 
     override fun toString() = value.toString()
-    override val inlineInInnerString = true
+    override val precedence = Double.POSITIVE_INFINITY
 
     override fun plus(other: Number): Number {
         return when (other) {

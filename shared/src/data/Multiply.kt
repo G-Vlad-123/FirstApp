@@ -11,7 +11,8 @@ class Multiply(vararg numbers: Number): Number() {
             }
         }
 
-    override fun toString() = numbers.joinToString(separator = " * ")
+    override fun toString() = numbers.joinToString(separator = " * ", transform = { it.toInnerString(precedence) })
+    override val precedence: Double = 2.0
 
     override fun plus(other: Number) = Add(this, other)
 

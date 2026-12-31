@@ -30,7 +30,7 @@ abstract class Number : Comparable<Number> {
     open fun toDouble(variables: Map<String, Double>? = null) = this.toDoubleOrNull(variables) ?: throw NumberFormatException("Cannot convert $this to double")
 
     abstract override fun toString(): String
-    internal open val inlineInInnerString = false
+    internal abstract val precedence: Double
 
     abstract operator fun plus(other: Number): Number
     abstract fun negate(): Number

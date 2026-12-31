@@ -23,7 +23,12 @@ class Add(vararg numbers: Number) : Number() {
         return sum
     }
 
-    override fun toString(): String = numbers.joinToString(separator = " + ")
+    override fun toString(): String =
+        numbers.joinToString(
+            separator = " + ",
+            transform = { it.toInnerString(precedence) },
+        )
+    override val precedence: Double = 1.0
 
     override fun plus(other: Number) =
         Add(numbers = numbers.plus(other).map { it }.toTypedArray())

@@ -15,7 +15,7 @@ class Real(internal val value: Double): Number() {
     override fun toString() =
         if (value != kotlin.math.floor(value)) value.toString()
         else value.toInt().toString()
-    override val inlineInInnerString = true
+    override val precedence = Double.POSITIVE_INFINITY
 
     override fun plus(other: Number): Number {
         return when (other) {

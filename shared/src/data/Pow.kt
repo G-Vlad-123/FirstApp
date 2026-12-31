@@ -9,7 +9,8 @@ class Pow(internal val base: Number, internal val exponent: Number): Number() {
 
     override fun toDouble(variables: Map<String, Double>?) = base.toDouble(variables).pow(exponent.toDouble(variables))
 
-    override fun toString(): String = "${base.toInnerString()} ^ ${exponent.toInnerString()}"
+    override fun toString(): String = "${base.toInnerString(precedence)} ^ ${exponent.toInnerString(precedence)}"
+    override val precedence: Double = 3.0
 
     override fun plus(other: Number): Number = Add(this, other)
 

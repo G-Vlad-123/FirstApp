@@ -7,7 +7,7 @@ class Floor(internal val number: Number): Number() {
         number.toDoubleOrNull(variables)?.floor()
 
     override fun toString() = "floor($number)"
-    override val inlineInInnerString = true
+    override val precedence = Double.POSITIVE_INFINITY
 
     override fun plus(other: Number): Number = Add(this, other)
 

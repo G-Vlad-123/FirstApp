@@ -4,7 +4,8 @@ class Negate(internal val number: Number): Number() {
     override fun toDoubleOrNull(variables: Map<String, Double>?) = number.toDoubleOrNull(variables)?.unaryMinus()
     override fun toDouble(variables: Map<String, Double>?) = -number.toDouble(variables)
 
-    override fun toString(): String = "-${number.toInnerString()}"
+    override fun toString(): String = "-${number.toInnerString(precedence)}"
+    override val precedence: Double = 2.1
 
     override fun plus(other: Number) = other.minus(number)
     override fun minus(other: Number) = other.plus(number)

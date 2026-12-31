@@ -10,7 +10,7 @@ class Variable(internal val variable: String): Number() {
         defaultContext.mapValues( { [_, value] -> value.toDoubleOrNull(variables) } ).plus(map = variables ?: mapOf())[variable]
 
     override fun toString() = variable
-    override val inlineInInnerString = true
+    override val precedence = Double.POSITIVE_INFINITY
 
     override fun toDouble(variables: Map<String, Double>?) =
         this.toDoubleOrNull() ?: throw VariableNotAssignedValue(variable)

@@ -26,8 +26,6 @@ fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Uni
     val b = random.nextNumber(10.0).floor()
     val c = random.nextNumber(10.0).floor()
 
-    // FIXME I never added ignoring parenthesis due to PEMDAS
-    // therefore this is a bug where parenthesis never show up!
     val compute = Add(a, Multiply(b, c))
 
     var text by remember { mutableStateOf("$compute") }
