@@ -13,20 +13,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.firstapp.data.Add
-import com.example.firstapp.data.Multiply
-import com.example.firstapp.data.nextNumber
+import com.example.firstapp.data.Number
+import com.example.firstapp.data.*
 import kotlin.random.Random
 
 @Composable
-fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Unit = {}) {
+fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Unit = {}, difficulty: Difficulty? = null) {
     val random = Random(seed)
 
-    val a = random.nextNumber(20.0).floor().times(1.0 / 2.0)
-    val b = random.nextNumber(10.0).floor()
-    val c = random.nextNumber(10.0).floor()
+    val equation = Equations
+        .entries
+        .filter { difficulty == null || it.difficulty == difficulty }
+        .random(random)
 
-    val compute = Add(a, Multiply(b, c))
+    val compute = equation.getEquation(random)
 
     var text by remember { mutableStateOf("$compute") }
 
@@ -42,8 +42,70 @@ fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Uni
             onSave = { save -> save.answer.isApproximate(compute) },
             excludeVariables = true,
             excludeSymbols = true,
-            maximumAnswerLength = 4u,
+            maximumAnswerLength = 6u,
             retryAmount = 5u,
         )
+    }
+}
+
+private enum class Equations(val difficulty: Difficulty) {
+    AddAndMultiply(Difficulty.Easy),
+    AddFractions(Difficulty.Easy),
+    MultiplyFractions(Difficulty.Easy),
+    SimplifyMultiplications(Difficulty.Medium),
+    Floor(Difficulty.Medium),
+    Pow(Difficulty.Medium),
+    ;
+
+    fun getEquation(random: Random): Number {
+        fun Random.nextInteger(from: Int, until: Int) =
+            nextNumber(from.toDouble(), until.toDouble()).floor()
+
+        fun simpleFraction(): Fraction {
+            val numerator = random.nextInteger(-15, 16)
+            val denominator = arrayOf(
+                1.toNumber(),
+                2.toNumber(),
+                4.toNumber(),
+                5.toNumber(),
+                8.toNumber(),
+                10.toNumber(),
+            ).random()
+            val scalar = random.nextInteger(1, 10)
+            return Fraction(numerator * scalar, denominator * scalar)
+        }
+
+        return when (this) {
+            AddAndMultiply -> {
+                var ret = Add()
+                for (_ in 1..random.nextInt(2, 4)) {
+                    when (random.nextDouble()) {
+                        in 0.0..0.5 -> ret += random.nextInteger(1, 21)
+                        in 0.5..0.9 -> ret += Multiply(
+                            random.nextInteger(1, 21),
+                            random.nextInteger(1, 21),
+                        )
+                        in 0.9..1.0 -> ret += Multiply(
+                            random.nextInteger(1, 21),
+                            random.nextInteger(1, 21),
+                            random.nextInteger(1, 21),
+                        )
+                    }
+                }
+                ret
+            }
+
+            AddFractions -> {
+                Add(simpleFraction(), simpleFraction())
+            }
+
+            MultiplyFractions -> {
+                Multiply(simpleFraction(), simpleFraction())
+            }
+
+            SimplifyMultiplications -> TODO()
+            Floor -> TODO()
+            Pow -> TODO()
+        }
     }
 }

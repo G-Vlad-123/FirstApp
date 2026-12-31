@@ -26,7 +26,7 @@ class Fraction(internal var numerator: Number, internal var denominator: Number)
 
     override fun toString() =
         "${numerator.toInnerString(precedence)} / ${denominator.toInnerString(precedence)}"
-    override val precedence: Double = 2.1
+    override val precedence: Double = 2.0
 
     override fun plus(other: Number): Fraction {
         return when (other) {

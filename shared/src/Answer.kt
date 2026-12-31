@@ -54,7 +54,7 @@ fun Answer(
             return
         }
 
-        if (excludeSymbols && state.text.contains("[+\\-*/^!]".toRegex())) {
+        if (excludeSymbols && state.text.subSequence(1..<state.text.length).contains("[+\\-*/^!]".toRegex())) {
             labelText = "Answer (Operands not allowed)"
             malformedAnswer = true
             return
