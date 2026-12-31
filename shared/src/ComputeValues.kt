@@ -52,9 +52,9 @@ private enum class Equations(val difficulty: Difficulty) {
     AddAndMultiply(Difficulty.Easy),
     AddFractions(Difficulty.Easy),
     MultiplyFractions(Difficulty.Easy),
-    SimplifyMultiplications(Difficulty.Medium),
-    Floor(Difficulty.Medium),
-    Pow(Difficulty.Medium),
+    FloorIncluded(Difficulty.Medium),
+    PowIncluded(Difficulty.Medium),
+    All(Difficulty.Hard),
     ;
 
     fun getEquation(random: Random): Number {
@@ -71,8 +71,12 @@ private enum class Equations(val difficulty: Difficulty) {
                 8.toNumber(),
                 10.toNumber(),
             ).random()
-            val scalar = random.nextInteger(1, 10)
-            return Fraction(numerator * scalar, denominator * scalar)
+            val scalar = random.nextInteger(2, 10)
+//            return Fraction(numerator * scalar, denominator * scalar)
+            return Fraction(
+                Multiply(numerator, scalar),
+                Multiply(denominator, scalar),
+            )
         }
 
         return when (this) {
@@ -103,9 +107,88 @@ private enum class Equations(val difficulty: Difficulty) {
                 Multiply(simpleFraction(), simpleFraction())
             }
 
-            SimplifyMultiplications -> TODO()
-            Floor -> TODO()
-            Pow -> TODO()
+            FloorIncluded -> {
+                val floored = when (random.nextDouble()) {
+                    in 0.0..0.5 -> random.nextInteger(1, 21)
+                    in 0.5..0.9 -> Add(
+                        random.nextInteger(1, 21),
+                        random.nextInteger(1, 21),
+                    )
+                    in 0.9..1.0 -> Multiply(
+                        random.nextInteger(1, 21),
+                        random.nextInteger(1, 21),
+                    )
+                    else -> throw NotImplementedError("Internal random values outside of [0, 1) are not handled")
+                }
+
+                val numbers: MutableList<Number> = mutableListOf(Floor(floored))
+                for (_ in 1..random.nextInt(2, 4))
+                    numbers.add(random.nextNumber(0.1, 10.0).times(10).floor().times(0.1))
+                if (random.nextBoolean()) numbers.add(simpleFraction())
+
+                when (random.nextBoolean()) {
+                    true -> Add(numbers = numbers.shuffled(random).toTypedArray())
+                    false -> Multiply(numbers = numbers.shuffled(random).toTypedArray())
+                }
+            }
+
+            PowIncluded -> {
+                val [base, exponent] = when (random.nextDouble()) {
+                    in 0.0..0.25 -> Pair<Number, Number>(
+                        random.nextInteger(2, 21),
+                        listOf(
+                            2.toNumber(),
+                            2.toNumber(),
+                            2.toNumber(),
+                            3.toNumber(),
+                            3.toNumber(),
+                            4.toNumber(),
+                        ).random(random)
+                    )
+                    in 0.25..0.5 -> Pair<Number, Number>(
+                        AddAndMultiply.getEquation(random),
+                        listOf(
+                            2.toNumber(),
+                            2.toNumber(),
+                            2.toNumber(),
+                            3.toNumber(),
+                        ).random(random)
+                    )
+                    in 0.5..0.9 -> {
+                        val root = random.nextInteger(2, 21)
+                        Pair((root * root), 2.toNumber().inverse())
+                    }
+                    in 0.9..1.0 -> {
+                        val root = random.nextInteger(2, 17)
+                        Pair((root * root * root), 3.toNumber().inverse())
+                    }
+                    else -> throw NotImplementedError("Internal random values outside of [0, 1) are not handled")
+                }
+
+                val numbers: MutableList<Number> = mutableListOf(Pow(base, exponent))
+                for (_ in 1..random.nextInt(2, 4))
+                    numbers.add(random.nextNumber(0.1, 10.0).times(10).floor().times(0.1))
+                if (random.nextBoolean()) numbers.add(simpleFraction())
+
+                when (random.nextBoolean()) {
+                    true -> Add(numbers = numbers.shuffled(random).toTypedArray())
+                    false -> Multiply(numbers = numbers.shuffled(random).toTypedArray())
+                }
+            }
+
+            All -> if (random.nextBoolean()) {
+                var add = Add()
+                for (_ in 1..random.nextInt(2, 5)) {
+                    add += entries.random(random).getEquation(random)
+                }
+                add
+            } else {
+                var multiply = Multiply()
+                for (_ in 1..kotlin.math.max(random.nextInt(0, 3), 2)) {
+                    multiply *= entries.random(random).getEquation(random)
+                }
+                multiply
+            }
         }
     }
 }

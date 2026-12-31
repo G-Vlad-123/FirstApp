@@ -13,7 +13,10 @@ class Real(internal val value: Double): Number() {
     override fun toDouble(variables: Map<String, Double>?) = value
 
     override fun toString() =
-        if (value != kotlin.math.floor(value)) value.toString()
+        if (value != kotlin.math.floor(value))
+            kotlin.math.floor(value.times(100))
+                .div(100)
+                .toString()
         else value.toInt().toString()
     override val precedence = Double.POSITIVE_INFINITY
 

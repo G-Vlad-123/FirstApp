@@ -86,7 +86,7 @@ abstract class Number : Comparable<Number> {
         }
     }
 
-    open fun isApproximate(other: Number) = (this - other).absolute() < 1e-7.toNumber()
+    open fun isApproximate(other: Number) = (this - other).absolute() < 1e-2.toNumber()
 
     override fun hashCode() = this::class.hashCode()
 
@@ -99,7 +99,7 @@ abstract class Number : Comparable<Number> {
 
     companion object {
         val ZERO: Number = 0.toNumber()
-        val ONE: Number = 0.toNumber()
+        val ONE: Number = 1.toNumber()
 
         internal val defaultContext: Map<String, Number> = mapOf(
             "pi" to kotlin.math.PI.toNumber(),
