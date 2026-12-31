@@ -1,4 +1,4 @@
-package com.example.firstapp
+package com.example.firstapp.problems
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusGroup

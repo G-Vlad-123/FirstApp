@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.firstapp.problems.ComputeValues
 import org.jetbrains.compose.reload.DevelopmentEntryPoint
 import kotlin.random.Random
 
