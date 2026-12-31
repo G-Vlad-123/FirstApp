@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.firstapp.data.Number
 import com.example.firstapp.data.*
+import com.example.firstapp.pages.Difficulty
 import kotlin.random.Random
 
 @Composable
