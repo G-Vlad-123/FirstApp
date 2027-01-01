@@ -30,10 +30,11 @@ import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import com.example.firstapp.data.Number
 import com.example.firstapp.data.toNumber
+import com.example.firstapp.pages.Correct
 
 @Composable
 fun Answer(
-    onSave: ((Save) -> Boolean)? = null,
+    onSave: ((Save) -> Correct)? = null,
     retryAmount: UInt? = null,
     excludeVariables: Boolean = false,
     excludeSymbols: Boolean = false,
@@ -60,7 +61,7 @@ fun Answer(
             return
         }
 
-        if (maximumAnswerLength != null && state.text.length > maximumAnswerLength.toLong()) {
+        if ((maximumAnswerLength != null) && (state.text.length > maximumAnswerLength.toLong())) {
             labelText = "Answer (Too long, at most $maximumAnswerLength characters allowed)"
             malformedAnswer = true
             return
@@ -82,7 +83,7 @@ fun Answer(
 
                     malformedAnswer = false
 
-                    onSave(save)
+                    onSave(save).isCorrect()
                 }
                 retries != 0u -> null
                 else -> false

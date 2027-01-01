@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.firstapp.data.Number
 import com.example.firstapp.data.*
+import com.example.firstapp.pages.Correct.Companion.toCorrect
 import com.example.firstapp.pages.Difficulty
 import kotlin.random.Random
 
@@ -40,10 +41,15 @@ fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Uni
         }
         Box(Modifier.height(40.dp)) {}
         Answer(
-            onSave = { save -> save.answer.isApproximate(compute) },
+            onSave = { save ->
+                val answer = save.answer.isApproximate(compute)
+                if (answer) whenCorrect()
+                else if (save.remainingRetries == 1u) whenWrong()
+                answer.toCorrect()
+            },
             excludeVariables = true,
             excludeSymbols = true,
-            maximumAnswerLength = 6u,
+            maximumAnswerLength = 8u,
             retryAmount = 5u,
         )
     }

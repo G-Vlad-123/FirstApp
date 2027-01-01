@@ -10,6 +10,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.firstapp.pages.AnsweredCorrectly
+import com.example.firstapp.pages.Correct
 import com.example.firstapp.pages.Menu
 import com.example.firstapp.pages.OpenPage
 import com.example.firstapp.problems.ComputeValues
@@ -26,9 +28,7 @@ fun App() {
         var openPage by remember { mutableStateOf(OpenPage.Menu) }
         var difficulty: Difficulty? by remember { mutableStateOf(null) }
 
-        val answeredCorrectly = object {
-            var computeValue: Correct? by remember { mutableStateOf(null) }
-        }
+        val answeredCorrectly by remember { mutableStateOf(AnsweredCorrectly) }
 
         Column(
             modifier = Modifier
@@ -43,6 +43,7 @@ fun App() {
                     changeDifficulty = { difficulty = it },
                     getCurrentDifficulty = { difficulty },
                     changePage = { openPage = it },
+                    answeredCorrectly = answeredCorrectly
                 )
                 OpenPage.ComputeValues -> ComputeValues(
                     seed = seed,
@@ -59,7 +60,4 @@ fun App() {
             }
         }
     }
-}
-private enum class Correct {
-    Yes, No
 }
