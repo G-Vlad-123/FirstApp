@@ -91,6 +91,18 @@ fun Menu(
                 text = "Calculate an expression",
                 correct = answeredCorrectly.computeValue,
             )
+            Padding()
+            ExerciseButton(
+                page = OpenPage.FindVariable,
+                text = "Find the value of X",
+                correct = answeredCorrectly.findVariable,
+            )
+            Padding()
+            ExerciseButton(
+                page = OpenPage.AnalyzeFunction,
+                text = "Analyze a function",
+                correct = answeredCorrectly.analyzeFunction,
+            )
         }
         Row(horizontalArrangement = Arrangement.SpaceEvenly) {
             DifficultyButton(Difficulty.Easy, color = Color.hsl(120f, buttonSaturation, buttonLightness))

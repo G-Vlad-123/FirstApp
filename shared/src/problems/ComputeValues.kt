@@ -20,7 +20,12 @@ import com.example.firstapp.pages.Difficulty
 import kotlin.random.Random
 
 @Composable
-fun ComputeValues(seed: Long, whenCorrect: () -> Unit = {}, whenWrong: () -> Unit = {}, difficulty: Difficulty? = null) {
+fun ComputeValues(
+    seed: Long,
+    whenCorrect: () -> Unit = {},
+    whenWrong: () -> Unit = {},
+    difficulty: Difficulty? = null,
+) {
     val random = Random(seed)
 
     val equation = Equations

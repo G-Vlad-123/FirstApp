@@ -16,6 +16,8 @@ import com.example.firstapp.pages.Menu
 import com.example.firstapp.pages.OpenPage
 import com.example.firstapp.problems.ComputeValues
 import com.example.firstapp.pages.Difficulty
+import com.example.firstapp.problems.AnalyzeFunction
+import com.example.firstapp.problems.FindVariable
 import org.jetbrains.compose.reload.DevelopmentEntryPoint
 import kotlin.random.Random
 
@@ -46,6 +48,30 @@ fun App() {
                     answeredCorrectly = answeredCorrectly
                 )
                 OpenPage.ComputeValues -> ComputeValues(
+                    seed = seed,
+                    difficulty = difficulty,
+                    whenCorrect = {
+                        answeredCorrectly.computeValue = Correct.Yes
+                        openPage = OpenPage.Menu
+                    },
+                    whenWrong = {
+                        answeredCorrectly.computeValue = Correct.No
+                        openPage = OpenPage.Menu
+                    },
+                )
+                OpenPage.FindVariable -> FindVariable(
+                    seed = seed,
+                    difficulty = difficulty,
+                    whenCorrect = {
+                        answeredCorrectly.computeValue = Correct.Yes
+                        openPage = OpenPage.Menu
+                    },
+                    whenWrong = {
+                        answeredCorrectly.computeValue = Correct.No
+                        openPage = OpenPage.Menu
+                    },
+                )
+                OpenPage.AnalyzeFunction -> AnalyzeFunction(
                     seed = seed,
                     difficulty = difficulty,
                     whenCorrect = {
