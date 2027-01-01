@@ -26,7 +26,7 @@ class Real(internal val value: Double): Number() {
             is Integer -> Real(value + other.value)
             is Fraction -> Fraction(other.numerator + this * other.denominator, other.denominator)
             is Add -> other.plus(this)
-            is Negate -> this - other.number
+            is Negate if other.number.negate() !is Negate -> this - other.number
             else -> Add(this, other)
         }
     }
